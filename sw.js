@@ -1,4 +1,4 @@
-const CACHE = 'qalam-yaqeen-v16';
+const CACHE = 'qalam-yaqeen-v17';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
