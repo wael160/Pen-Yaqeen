@@ -841,7 +841,13 @@ const THEMES=[
 const DARK_THEMES=['navy','oled','midnight','emerald','coffee'];
 const PW=820,PH=1160,PG=34;
 
-let theme='navy',tool='pen',penColor='#ff3b30',hlColor='#fde047',size=2.4,imgCache={};
+const DEFAULT_TOOL_SIZES={pen:2.4,dashed:2.0,hl:5.0,erase:14.0,pencil:1.8,marker:6.0,fountain:2.8,brush:5.0,calligraphy:3.5,line:2.4,arrow:2.4,rect:2.4,circle:2.4};
+let toolSizes={...DEFAULT_TOOL_SIZES};
+try{Object.assign(toolSizes,JSON.parse(localStorage.getItem('qyToolSizes')||'{}'))}catch(e){}
+function saveToolSizes(){try{localStorage.setItem('qyToolSizes',JSON.stringify(toolSizes))}catch(e){}}
+const getSize=(t=tool)=>toolSizes[t]??2.4;
+function setSize(v,t=tool){toolSizes[t]=v;saveToolSizes()}
+let theme='navy',tool='pen',penColor='#ff3b30',hlColor='#fde047',imgCache={};
 let curFolder=null,splitOn=false,activePane=0,dockMinimized=false;
 let ruler={on:false,x:200,y:250,a:0,drag:null};
 const mem={},memF={};
@@ -1699,7 +1705,7 @@ function attachPaneEvents(p){
     return [e.clientX-r.left,e.clientY-r.top];
   };
   function eraseAt(x,y){
-    const R=13/p.S.v.k+size;
+    const R=13/p.S.v.k+getSize('erase');
     p.S.strokes.slice().forEach(s=>{if(s.p.some(q=>Math.hypot(q[0]-x,q[1]-y)<R+(s.t==='hl'?s.w*2.4:0))){p.erased.push([p.S.strokes.indexOf(s),s]);p.S.strokes.splice(p.S.strokes.indexOf(s),1)}});
     p.S.imgs.slice().forEach(m=>{if(!m.locked && x>m.x&&x<m.x+m.w&&y>m.y&&y<m.y+m.h){p.erased.push([p.S.imgs.indexOf(m),m]);p.S.imgs.splice(p.S.imgs.indexOf(m),1)}});renderPane(p);
   }
@@ -1723,7 +1729,7 @@ function attachPaneEvents(p){
     if(tool==='pan'||e.button===1||e.button===2){p.pan={x:lx,y:ly,vx:p.S.v.x,vy:p.S.v.y};return}
     if(tool==='erase'){p.erased=[];eraseAt(x,y);return}
     if(tool==='move'){const m=[...p.S.imgs].reverse().find(m=>!m.locked && x>m.x&&x<m.x+m.w&&y>m.y&&y<m.y+m.h);if(m)p.drag={m,sx:x,sy:y,f:[m.x,m.y]};else p.pan={x:lx,y:ly,vx:p.S.v.x,vy:p.S.v.y};return}
-    p.cur={t:tool,c:activeColor(),w:size,p:[[x,y,e.pointerType==='touch'?.5:(e.pressure||.5)]]};
+    p.cur={t:tool,c:activeColor(),w:getSize(),p:[[x,y,e.pointerType==='touch'?.5:(e.pressure||.5)]]};
     renderPane(p);
   });
   cv.addEventListener('pointermove',e=>{
@@ -1875,7 +1881,7 @@ const GQ=id=>`<defs>
   </pattern>
 </defs>`;
 const sv=(id,t)=>`<svg width="100%" height="100%" viewBox="0 0 36 86" preserveAspectRatio="xMidYMax meet">${GQ(id)}${t}</svg>`;
-const szBadge=()=>Math.round(size*10);
+const szBadge=(t)=>Math.round(getSize(t)*10);
 const SVN={
   pen:id=>sv(id,`
     <path d="M18 3 L26.5 34 H9.5 Z" fill="url(#pkCone${id})"/>
@@ -1896,7 +1902,7 @@ const SVN={
     <path d="M9.5 23 H26.5 L27 31 H9 Z" fill="url(#pkBody${id})"/>
     <rect x="9" y="31" width="18" height="55" fill="url(#pkBody${id})"/>
     <rect x="9" y="46" width="18" height="5.5" fill="${hlColor}"/>
-    <text x="18" y="69" fill="rgba(255,255,255,.65)" font-size="7.5" font-weight="700" text-anchor="middle">${szBadge()}</text>
+    <text x="18" y="69" fill="rgba(255,255,255,.65)" font-size="7.5" font-weight="700" text-anchor="middle">${szBadge(id)}</text>
   `),
   erase:id=>sv(id,`
     <path d="M10 17 V10.5 A4.5 4.5 0 0 1 14.5 6 H21.5 A4.5 4.5 0 0 1 26 10.5 V17 Z" fill="#f3938e"/>
@@ -1926,7 +1932,7 @@ const SVN={
     <path d="M18 3 L21.2 14.5 Q18 16 14.8 14.5 Z" fill="${penColor}"/>
     <rect x="9" y="34" width="18" height="52" fill="url(#pkBody${id})"/>
     <rect x="9" y="49" width="18" height="3.2" fill="${penColor}"/>
-    <text x="18" y="69" fill="rgba(255,255,255,.65)" font-size="7.5" font-weight="700" text-anchor="middle">${szBadge()}</text>
+    <text x="18" y="69" fill="rgba(255,255,255,.65)" font-size="7.5" font-weight="700" text-anchor="middle">${szBadge(id)}</text>
   `),
   marker:id=>sv(id,`
     <path d="M14.5 5 H21.5 L25.5 22 H10.5 Z" fill="${penColor}"/>
@@ -2002,11 +2008,13 @@ function buildBot(){
         return;
       }
       if(tool===id){
-        showPal(b,'s',p=>{
+        showPal(b,'s_'+id,p=>{
+          const curSz=getSize(id);
+          const maxSz=(id==='erase'||id==='hl'||id==='marker'||id==='brush')?36:26;
           const lbl=document.createElement('div');lbl.style.cssText='width:100%;display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px';
-          lbl.innerHTML=`<span>${title} — السُّمك</span><span>${size}</span>`;
-          const r=Object.assign(document.createElement('input'),{type:'range',min:1,max:26,step:0.5,value:size});r.style.width='210px';
-          r.oninput=()=>{size=+r.value;lbl.lastChild.textContent=size;b.innerHTML=SVN[id](id)};p.append(lbl,r);
+          lbl.innerHTML=`<span>${title} — السُّمك</span><span>${curSz}</span>`;
+          const r=Object.assign(document.createElement('input'),{type:'range',min:1,max:maxSz,step:0.5,value:curSz});r.style.width='210px';
+          r.oninput=()=>{const nv=+r.value;setSize(nv,id);lbl.lastChild.textContent=nv;b.innerHTML=SVN[id](id)};p.append(lbl,r);
         });
       } else {tool=id;closePal();buildBot()}
     };
@@ -2192,7 +2200,7 @@ fsBtn.onclick=toggleFS;
 document.querySelector('.hh')?.append(fsBtn);
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('./sw.js?v=20').then(reg=>reg.update()).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js?v=21').then(reg=>reg.update()).catch(()=>{});
 }
 </script>
 </body>
