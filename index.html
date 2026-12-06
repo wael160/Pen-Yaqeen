@@ -167,20 +167,33 @@ input[type=range]{width:90px;accent-color:var(--acc)}
 #pop{position:fixed;top:calc(52px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--bar);border:1px solid var(--line);padding:5px;border-radius:16px;display:none;gap:4px;z-index:22;box-shadow:0 8px 22px rgba(0,0,0,.26);flex-wrap:wrap;max-width:92vw;justify-content:center}
 #pop button{padding:0 10px;font-size:12px;height:30px;border-radius:9px}
 
-/* Bottom Floating Tools Dock */
-#bot{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(520px,calc(100% - 20px));height:92px;z-index:15;display:none;flex-direction:column;justify-content:flex-end;pointer-events:none}
-#bot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62px;border-radius:31px;background:var(--bar);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.28);pointer-events:auto;z-index:0}
-.grab{position:absolute;left:0;right:0;bottom:44px;height:18px;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none;pointer-events:auto;z-index:3}
-.grab::after{content:"";width:32px;height:3.5px;border-radius:3px;background:rgba(128,128,128,.5)}
-.tools-track{position:relative;z-index:2;width:100%;height:92px;display:flex;align-items:flex-end;justify-content:flex-start;gap:11px;padding:0 22px;overflow-x:scroll;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;direction:ltr;scrollbar-width:none;pointer-events:auto;clip-path:inset(-30px 6px 0px 6px round 0 0 28px 28px)}
+/* Bottom Floating Tools Dock — Apple PencilKit Style (Taller & Larger on iPad) */
+#bot{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(620px,calc(100% - 20px));height:114px;z-index:15;display:none;flex-direction:column;justify-content:flex-end;pointer-events:none}
+#bot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:68px;border-radius:34px;background:var(--bar);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.32);pointer-events:auto;z-index:0}
+.grab{position:absolute;left:0;right:0;bottom:50px;height:18px;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none;pointer-events:auto;z-index:3}
+.grab::after{content:"";width:38px;height:4px;border-radius:4px;background:rgba(128,128,128,.55)}
+.tools-track{position:relative;z-index:2;width:100%;height:114px;display:flex;align-items:flex-end;justify-content:flex-start;gap:12px;padding:0 24px;overflow-x:scroll;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;direction:ltr;scrollbar-width:none;pointer-events:auto;clip-path:inset(-38px 8px 0px 8px round 0 0 32px 32px)}
 .tools-track::-webkit-scrollbar{display:none}
 .tools-track > *{touch-action:pan-x !important;flex:none}
-.tl{width:32px;min-width:32px;height:74px;padding:0;border-radius:0;background:transparent!important;align-self:flex-end;transform:translateY(14px);transition:transform .2s;flex:none}
-.tl.on{transform:translateY(-8px)}
-.util-btn{width:32px;height:32px;min-width:32px;border-radius:50%;margin-bottom:13px;background:rgba(128,128,128,.18);flex:none;padding:0}
+.tl{width:34px;min-width:34px;height:96px;padding:0;border-radius:0;background:transparent!important;align-self:flex-end;transform:translateY(16px);transition:transform .22s cubic-bezier(.22,1,.36,1),filter .2s;flex:none;filter:drop-shadow(0 4px 7px rgba(0,0,0,.28))}
+.tl.on{transform:translateY(-10px);filter:drop-shadow(0 8px 14px rgba(0,0,0,.42))}
+.util-btn{width:36px;height:36px;min-width:36px;border-radius:50%;margin-bottom:14px;background:rgba(128,128,128,.18);flex:none;padding:0}
 .util-btn.on{background:var(--acc);color:#111}
-.cc{width:32px;height:32px;min-width:32px;border-radius:50%;background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#5ac8fa,#007aff,#af52de,#ff3b30);position:relative;margin-bottom:13px;padding:0;flex:none}
-.cc i{position:absolute;inset:3px;border-radius:50%;border:2px solid #fff;display:block}
+.cc{width:36px;height:36px;min-width:36px;border-radius:50%;background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#5ac8fa,#007aff,#af52de,#ff3b30);position:relative;margin-bottom:14px;padding:0;flex:none}
+.cc i{position:absolute;inset:3.5px;border-radius:50%;border:2px solid #fff;display:block}
+
+/* تكبير شريط الأدوات بشكل مريح وواضح على شاشات الآيباد والتابلت */
+@media (min-width: 700px) {
+  #bot{width:min(820px,calc(100% - 40px));height:132px;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  #bot::before{height:80px;border-radius:40px}
+  .grab{bottom:60px;height:20px}
+  .grab::after{width:46px;height:4.5px}
+  .tools-track{height:132px;gap:16px;padding:0 30px;clip-path:inset(-42px 10px 0px 10px round 0 0 38px 38px)}
+  .tl{width:42px;min-width:42px;height:114px;transform:translateY(18px)}
+  .tl.on{transform:translateY(-12px)}
+  .util-btn,.cc{width:44px;height:44px;min-width:44px;margin-bottom:17px}
+  .util-btn svg.ico{width:21px;height:21px}
+}
 
 /* Color Picker */
 .pal{position:fixed;background:var(--bar);border:1px solid var(--line);padding:11px;border-radius:18px;display:none;gap:8px;z-index:24;flex-wrap:wrap;width:248px;direction:ltr;box-shadow:0 10px 28px rgba(0,0,0,.3)}
@@ -241,13 +254,22 @@ input[type=range]{width:90px;accent-color:var(--acc)}
     <div class="fgrid" id="flist"></div>
   </div>
 
-  <div id="pdfsWrap" style="display:none;margin-bottom:20px">
+  <div id="nbsWrap" style="display:none;margin-bottom:22px">
+    <div class="sec-lbl" id="nbLbl">الدفاتر</div>
+    <div class="grid" id="nblist"></div>
+  </div>
+
+  <div id="freeWrap" style="display:none;margin-bottom:22px">
+    <div class="sec-lbl" id="frLbl">الملاحظات اللانهائية</div>
+    <div class="grid" id="frlist"></div>
+  </div>
+
+  <div id="pdfsWrap" style="display:none;margin-bottom:22px">
     <div class="sec-lbl" id="pLbl">ملفات PDF المستوردة</div>
     <div class="grid" id="plist"></div>
   </div>
 
-  <div class="sec-lbl" id="nLbl">الدفاتر والملاحظات</div>
-  <div class="grid" id="list"></div>
+  <div id="emptyMsg"></div>
 
   <button id="fab" type="button" title="إضافة جديد">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -535,11 +557,11 @@ async function showHome(){
     $('fdot').style.background=curFolder.color||'#3b82f6';
     $('fname').textContent=curFolder.name;
     $('foldersWrap').style.display='none';
-    $('nLbl').textContent=`محتويات مجلد "${curFolder.name}"`;
+    
   } else {
     cr.classList.remove('show');
     $('foldersWrap').style.display=folders.length?'block':'none';
-    $('nLbl').textContent='الدفاتر والملفات';
+    
     const FL=$('flist');FL.innerHTML='';
     folders.forEach(f=>{
       const cnt=allNotes.filter(n=>n.folderId===f.id).length;
@@ -565,8 +587,9 @@ async function showHome(){
   }
 
   const visibleNotes=allNotes.filter(n=>curFolder?(n.folderId===curFolder.id):!n.folderId);
+  const nbNotes=visibleNotes.filter(n=>n.type==='page');
+  const freeNotes=visibleNotes.filter(n=>n.type==='free');
   const pdfNotes=visibleNotes.filter(n=>n.type==='doc');
-  const nbNotes=visibleNotes.filter(n=>n.type!=='doc');
 
   function makeCard(n){
     const cov=COVERS.find(c=>c.id===n.cover)||COVERS[0];
@@ -574,11 +597,13 @@ async function showHome(){
     const c=document.createElement('div');c.className='card';
     if(n.type==='doc' && n.coverImg){
       c.style.background=`url("${n.coverImg}") center top / cover no-repeat`;
+    } else if(n.type==='free'){
+      c.style.background='linear-gradient(135deg,#1e293b,#0f172a)';
     } else {
       c.style.background=cov.css;
     }
     const badge=n.type==='page'?ICO.book:n.type==='free'?ICO.inf:ICO.doc;
-    const pgCount=n.type==='doc'?` • ${n.imgs.filter(m=>m.locked).length} صفحة`:'';
+    const pgCount=n.type==='doc'?` • ${n.imgs.filter(m=>m.locked).length} صفحة`:(n.type==='page'?` • ${n.pages||1} صفحات`:'');
     c.innerHTML=`
       <div class="top-c">
         <span>${badge}</span>
@@ -609,22 +634,27 @@ async function showHome(){
     return c;
   }
 
+  const NB_W=$('nbsWrap'),NBL=$('nblist');
+  NBL.innerHTML='';
+  if(nbNotes.length){NB_W.style.display='block';nbNotes.forEach(n=>NBL.append(makeCard(n)))}
+  else{NB_W.style.display='none'}
+
+  const FR_W=$('freeWrap'),FRL=$('frlist');
+  FRL.innerHTML='';
+  if(freeNotes.length){FR_W.style.display='block';freeNotes.forEach(n=>FRL.append(makeCard(n)))}
+  else{FR_W.style.display='none'}
+
   const PW_EL=$('pdfsWrap'),PL=$('plist');
   PL.innerHTML='';
-  if(pdfNotes.length){
-    PW_EL.style.display='block';
-    pdfNotes.forEach(n=>PL.append(makeCard(n)));
-  } else {
-    PW_EL.style.display='none';
-  }
+  if(pdfNotes.length){PW_EL.style.display='block';pdfNotes.forEach(n=>PL.append(makeCard(n)))}
+  else{PW_EL.style.display='none'}
 
-  const L=$('list');L.innerHTML='';
-  if(!nbNotes.length && !pdfNotes.length){
-    L.innerHTML=`<p style="grid-column:1/-1;text-align:center;margin-top:34px;opacity:.6;font-size:13px">${curFolder?'هذا المجلد فارغ… اضغطي على ＋ لإضافة دفتر أو ملف PDF':'لا توجد دفاتر أو ملفات هنا… اضغطي على ＋ للبدء'}</p>`;
-  } else if(!nbNotes.length && pdfNotes.length){
-    L.innerHTML=`<p style="grid-column:1/-1;text-align:center;margin-top:16px;opacity:.55;font-size:12.5px">لا توجد دفاتر ملاحظات بعد — اضغطي على ＋ لإنشاء دفتر</p>`;
+  const EM=$('emptyMsg');
+  if(!visibleNotes.length){
+    EM.innerHTML=`<p style="text-align:center;margin-top:38px;opacity:.6;font-size:13px">${curFolder?'هذا المجلد فارغ… اضغطي على ＋ لإضافة دفتر أو ملاحظة أو ملف PDF':'لا توجد دفاتر أو ملفات هنا… اضغطي على ＋ للبدء'}</p>`;
+  } else {
+    EM.innerHTML='';
   }
-  nbNotes.forEach(n=>L.append(makeCard(n)));
 }
 
 $('fBack').onclick=()=>{curFolder=null;showHome()};
@@ -1034,18 +1064,98 @@ function showPal(a,k,fill){
   if(br.top>260){pal.style.top='auto';pal.style.bottom=(innerHeight-br.top+6)+'px'}else{pal.style.bottom='auto';pal.style.top=(br.bottom+6)+'px'}
 }
 
-const GQ=id=>`<defs><linearGradient id="body${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2d4dc"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#bfc1c9"/></linearGradient></defs>`;
-const sv=(id,t)=>`<svg width="32" height="74" viewBox="0 0 32 74">${GQ(id)}${t}</svg>`;
+const GQ=id=>`<defs>
+  <linearGradient id="apBody${id}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d8dae2"/>
+    <stop offset=".28" stop-color="#f7f8fa"/>
+    <stop offset=".55" stop-color="#ffffff"/>
+    <stop offset=".85" stop-color="#e3e5ec"/>
+    <stop offset="1" stop-color="#c4c7d0"/>
+  </linearGradient>
+  <linearGradient id="apGrip${id}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#b8bcc6"/>
+    <stop offset=".45" stop-color="#e5e7ed"/>
+    <stop offset="1" stop-color="#aeb2bc"/>
+  </linearGradient>
+  <linearGradient id="apWood${id}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#c99f6b"/>
+    <stop offset=".45" stop-color="#edd0a3"/>
+    <stop offset="1" stop-color="#b88b56"/>
+  </linearGradient>
+  <linearGradient id="apMetal${id}" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#9ca3af"/>
+    <stop offset=".5" stop-color="#f3f4f6"/>
+    <stop offset="1" stop-color="#6b7280"/>
+  </linearGradient>
+</defs>`;
+const sv=(id,t)=>`<svg width="100%" height="100%" viewBox="0 0 36 104" preserveAspectRatio="xMidYMax meet">${GQ(id)}${t}</svg>`;
 const SVN={
-  fountain:id=>sv(id,`<path d="M16 4 L25 27 H7 Z" fill="url(#body${id})"/><path d="M16 4 L18.5 11 H13.5 Z" fill="${penColor}"/><rect x="7" y="27" width="18" height="48" rx="1" fill="url(#body${id})"/><rect x="7" y="42" width="18" height="5.5" fill="${penColor}"/>`),
-  pen:id=>sv(id,`<rect x="15.2" y="3" width="1.6" height="8" rx=".8" fill="#2c2c2e"/><rect x="12.5" y="11" width="7" height="6.5" fill="url(#body${id})"/><rect x="9.5" y="17.5" width="13" height="8" fill="url(#body${id})"/><rect x="7" y="25.5" width="18" height="49.5" fill="url(#body${id})"/><rect x="7" y="43" width="18" height="4.5" fill="${penColor}"/>`),
-  brush:id=>sv(id,`<path d="M16 3 C19 8, 21 14, 21 20 H11 C11 14, 13 8, 16 3 Z" fill="${penColor}"/><rect x="10" y="20" width="12" height="5" fill="#d9b45a"/><rect x="7" y="25" width="18" height="50" fill="url(#body${id})"/><rect x="7" y="42" width="18" height="6" fill="${penColor}"/>`),
-  marker:id=>sv(id,`<path d="M11 11 L13 5 L19 5 L21 11 Z" fill="${penColor}"/><rect x="8.5" y="11" width="15" height="9" rx="2" fill="url(#body${id})"/><rect x="7" y="20" width="18" height="55" fill="url(#body${id})"/><rect x="7" y="38" width="18" height="9" fill="${penColor}"/>`),
-  dashed:id=>sv(id,`<path d="M16 4 L24 25 H8 Z" fill="url(#body${id})"/><circle cx="16" cy="5" r="2" fill="${penColor}"/><rect x="7" y="25" width="18" height="50" fill="url(#body${id})"/><line x1="16" y1="32" x2="16" y2="66" stroke="${penColor}" stroke-width="3" stroke-dasharray="4 4"/>`),
-  hl:id=>sv(id,`<path d="M12 11 L12 6.5 L20 4 L20 11 Z" fill="${hlColor}"/><path d="M10.5 11 H21.5 L23 17.5 H9 Z" fill="url(#body${id})"/><path d="M8 17.5 H24 L25 24 H7 Z" fill="url(#body${id})"/><rect x="7" y="24" width="18" height="51" fill="url(#body${id})"/><rect x="7" y="48" width="18" height="5.5" fill="${hlColor}"/>`),
-  erase:id=>sv(id,`<path d="M8 15 V10 A4 4 0 0 1 12 6 H20 A4 4 0 0 1 24 10 V15 Z" fill="#f29b96"/><rect x="7" y="15" width="18" height="4" fill="#e5e6eb"/><rect x="7" y="19" width="18" height="56" fill="url(#body${id})"/>`),
-  lasso:id=>sv(id,`<path d="M16 4 L24 27 H8 Z" fill="url(#body${id})"/><path d="M10 19 C13 16, 19 22, 22 19" fill="none" stroke="#8e8e93" stroke-width="1.3" stroke-dasharray="2.4 2"/><rect x="7" y="27" width="18" height="48" fill="url(#body${id})"/><rect x="7" y="42" width="18" height="3.5" fill="#d9b45a"/>`),
-  pencil:id=>sv(id,`<path d="M16 4 L24 26 H8 Z" fill="#d4b483"/><path d="M16 4 L19 13 H13 Z" fill="${penColor}"/><rect x="7" y="26" width="18" height="49" fill="url(#body${id})"/><rect x="7" y="42" width="18" height="4.5" fill="${penColor}"/>`)
+  fountain:id=>sv(id,`
+    <path d="M18 3 L26.5 31 H9.5 Z" fill="url(#apBody${id})"/>
+    <path d="M18 3 L20.4 11.5 H15.6 Z" fill="${penColor}"/>
+    <line x1="18" y1="11.5" x2="18" y2="17" stroke="${penColor}" stroke-width="1.2"/>
+    <rect x="9.5" y="31" width="17" height="3.5" fill="url(#apMetal${id})"/>
+    <rect x="9" y="34.5" width="18" height="69.5" rx="1" fill="url(#apBody${id})"/>
+    <rect x="9" y="48" width="18" height="7" fill="${penColor}"/>
+    <rect x="9" y="57.5" width="18" height="2" fill="${penColor}" opacity=".45"/>
+  `),
+  pen:id=>sv(id,`
+    <rect x="17.1" y="2" width="1.8" height="8.5" rx=".9" fill="${penColor}"/>
+    <path d="M15.2 10.5 H20.8 L22 18 H14 Z" fill="url(#apMetal${id})"/>
+    <path d="M12.5 18 H23.5 L26.5 30 H9.5 Z" fill="url(#apBody${id})"/>
+    <rect x="9" y="30" width="18" height="74" fill="url(#apBody${id})"/>
+    <rect x="9" y="36" width="18" height="11" fill="url(#apGrip${id})"/>
+    <rect x="9" y="51" width="18" height="6" fill="${penColor}"/>
+  `),
+  brush:id=>sv(id,`
+    <path d="M18 2 C21.5 9.5, 23 17, 22.5 23.5 H13.5 C13 17, 14.5 9.5, 18 2 Z" fill="${penColor}"/>
+    <rect x="12.5" y="23.5" width="11" height="6.5" rx="1" fill="url(#apMetal${id})"/>
+    <path d="M12.5 30 H23.5 L26.5 38 H9.5 Z" fill="url(#apBody${id})"/>
+    <rect x="9" y="38" width="18" height="66" fill="url(#apBody${id})"/>
+    <rect x="9" y="52" width="18" height="7.5" fill="${penColor}"/>
+  `),
+  marker:id=>sv(id,`
+    <path d="M13 11.5 L14.5 4 L21.5 6.8 L23 11.5 Z" fill="${penColor}"/>
+    <path d="M11.5 11.5 H24.5 L26 22 H10 Z" fill="url(#apGrip${id})"/>
+    <path d="M9.5 22 H26.5 L27 30.5 H9 Z" fill="url(#apBody${id})"/>
+    <rect x="9" y="30.5" width="18" height="73.5" fill="url(#apBody${id})"/>
+    <rect x="9" y="49" width="18" height="10.5" fill="${penColor}"/>
+  `),
+  dashed:id=>sv(id,`
+    <path d="M18 3 L26.5 30 H9.5 Z" fill="url(#apBody${id})"/>
+    <circle cx="18" cy="5.5" r="2.2" fill="${penColor}"/>
+    <rect x="9" y="30" width="18" height="74" fill="url(#apBody${id})"/>
+    <rect x="14" y="42" width="8" height="4.2" rx="1" fill="${penColor}"/>
+    <rect x="14" y="50.5" width="8" height="4.2" rx="1" fill="${penColor}"/>
+    <rect x="14" y="59" width="8" height="4.2" rx="1" fill="${penColor}"/>
+  `),
+  pencil:id=>sv(id,`
+    <path d="M18 3 L26.5 31 H9.5 Z" fill="url(#apWood${id})"/>
+    <path d="M18 3 L21.2 14 Q18 15.5 14.8 14 Z" fill="${penColor}"/>
+    <path d="M9.5 31 Q13.7 29 18 31 Q22.3 29 26.5 31 V104 H9.5 Z" fill="url(#apBody${id})"/>
+    <line x1="15" y1="30.3" x2="15" y2="104" stroke="rgba(0,0,0,.07)" stroke-width="1"/>
+    <line x1="21" y1="30.3" x2="21" y2="104" stroke="rgba(0,0,0,.07)" stroke-width="1"/>
+    <rect x="9.5" y="49" width="17" height="6" fill="${penColor}"/>
+  `),
+  hl:id=>sv(id,`
+    <path d="M13 12.5 L13 6.5 L23 3.5 L23 12.5 Z" fill="${hlColor}"/>
+    <path d="M11.5 12.5 H24.5 L26 21 H10 Z" fill="url(#apGrip${id})"/>
+    <path d="M9.5 21 H26.5 L27 29.5 H9 Z" fill="url(#apBody${id})"/>
+    <rect x="9" y="29.5" width="18" height="74.5" fill="url(#apBody${id})"/>
+    <rect x="9" y="52" width="18" height="8.5" fill="${hlColor}"/>
+  `),
+  erase:id=>sv(id,`
+    <path d="M9.5 19 V11.5 A5.5 5.5 0 0 1 15 6 H21 A5.5 5.5 0 0 1 26.5 11.5 V19 Z" fill="#f49792"/>
+    <rect x="9" y="19" width="18" height="5.5" fill="url(#apMetal${id})"/>
+    <rect x="9" y="24.5" width="18" height="79.5" fill="url(#apBody${id})"/>
+    <rect x="9" y="49" width="18" height="5.5" fill="#f49792" opacity=".7"/>
+  `),
+  lasso:id=>sv(id,`
+    <path d="M18 3 L26.5 31 H9.5 Z" fill="url(#apBody${id})"/>
+    <path d="M11 22 C14.5 18.5, 21.5 25.5, 25 22" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="2.6 2.2"/>
+    <rect x="9" y="31" width="18" height="73" fill="url(#apBody${id})"/>
+    <rect x="9" y="49" width="18" height="4.8" fill="#9ca3af"/>
+  `)
 };
 
 let savedTrackScroll=0;
@@ -1277,7 +1387,7 @@ fsBtn.onclick=toggleFS;
 document.querySelector('.hh')?.append(fsBtn);
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('./sw.js?v=11').then(reg=>reg.update()).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js?v=12').then(reg=>reg.update()).catch(()=>{});
 }
 </script>
 </body>
