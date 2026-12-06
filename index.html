@@ -199,16 +199,16 @@ input[type=range]{width:90px;accent-color:var(--acc)}
 .tools-track::-webkit-scrollbar{display:none}
 .tools-track > *{touch-action:pan-x !important;flex:none}
 
-/* تكبير الأقلام والأدوات داخل الشريط مع الحفاظ على نفس حجم الشريط */
+/* تكبير الأقلام والأدوات داخل الشريط */
 .tl{
-  width:41px;min-width:41px;height:86px;padding:0;border-radius:0;
+  width:46px;min-width:46px;height:94px;padding:0;border-radius:0;
   background:transparent!important;align-self:flex-end;
-  transform:translateY(11px);
+  transform:translateY(14px);
   transition:transform .24s cubic-bezier(.22,1,.36,1),filter .2s;
   flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));
 }
 .tl.on{
-  transform:translateY(0px);
+  transform:translateY(2px);
   filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));
 }
 
@@ -218,26 +218,26 @@ input[type=range]{width:90px;accent-color:var(--acc)}
   height:100%;padding-left:6px;flex:none;z-index:4;
 }
 .cc{
-  width:39px;height:39px;min-width:39px;border-radius:50%;
+  width:42px;height:42px;min-width:42px;border-radius:50%;
   background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#5ac8fa,#007aff,#af52de,#ff3b30);
   position:relative;padding:0;flex:none;
   box-shadow:0 2px 8px rgba(0,0,0,.35);
 }
-.cc i{position:absolute;inset:5px;border-radius:50%;border:2px solid #1c1c1e;display:block}
+.cc i{position:absolute;inset:5.5px;border-radius:50%;border:2px solid #1c1c1e;display:block}
 .plus-dock{
-  width:37px;height:37px;min-width:37px;border-radius:50%;
+  width:40px;height:40px;min-width:40px;border-radius:50%;
   background:rgba(255,255,255,.13);color:#fff;padding:0;flex:none;
 }
-.plus-dock svg{width:20px;height:20px}
+.plus-dock svg{width:22px;height:22px}
 .plus-dock.on{background:var(--acc);color:#111}
 .util-btn{
-  width:37px;height:37px;min-width:37px;border-radius:50%;
+  width:40px;height:40px;min-width:40px;border-radius:50%;
   margin-bottom:24px;background:rgba(255,255,255,.12);color:#f4f4f5;
   flex:none;padding:0;
 }
 .util-btn.on{background:var(--acc);color:#111}
 
-/* تكبير متناسق للأدوات على الآيباد والتابلت مع بقاء الشريط بنفس أبعاده */
+/* تكبير واضح ومريح للأدوات على الآيباد والتابلت مع بقاء الشريط بنفس أبعاده */
 @media (min-width: 700px) {
   #bot{
     width:min(660px,calc(100% - 40px));height:102px;
@@ -246,15 +246,15 @@ input[type=range]{width:90px;accent-color:var(--acc)}
   }
   .grab{height:20px}
   .grab::after{width:40px;height:4px}
-  .tools-track{gap:18px;padding:0 16px 0 10px}
-  .tl{width:48px;min-width:48px;height:100px;transform:translateY(12px)}
-  .tl.on{transform:translateY(0px)}
-  .dock-right{gap:12px;padding-left:8px}
-  .cc{width:46px;height:46px;min-width:46px}
-  .cc i{inset:6px;border-width:2.5px}
-  .plus-dock{width:44px;height:44px;min-width:44px}
-  .plus-dock svg{width:23px;height:23px}
-  .util-btn{width:44px;height:44px;min-width:44px;margin-bottom:28px}
+  .tools-track{gap:16px;padding:0 16px 0 10px}
+  .tl{width:62px;min-width:62px;height:124px;transform:translateY(26px)}
+  .tl.on{transform:translateY(8px)}
+  .dock-right{gap:14px;padding-left:8px}
+  .cc{width:54px;height:54px;min-width:54px}
+  .cc i{inset:7px;border-width:3px}
+  .plus-dock{width:52px;height:52px;min-width:52px}
+  .plus-dock svg{width:27px;height:27px}
+  .util-btn{width:52px;height:52px;min-width:52px;margin-bottom:28px}
 }
 
 /* Color Picker */
@@ -1487,7 +1487,7 @@ fsBtn.onclick=toggleFS;
 document.querySelector('.hh')?.append(fsBtn);
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('./sw.js?v=14').then(reg=>reg.update()).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js?v=15').then(reg=>reg.update()).catch(()=>{});
 }
 </script>
 </body>
