@@ -841,7 +841,7 @@ const THEMES=[
 const DARK_THEMES=['navy','oled','midnight','emerald','coffee'];
 const PW=820,PH=1160,PG=34;
 
-const DEFAULT_TOOL_SIZES={pen:2.4,dashed:2.0,hl:5.0,erase:14.0,pencil:1.8,marker:6.0,fountain:2.8,brush:5.0,calligraphy:3.5,line:2.4,arrow:2.4,rect:2.4,circle:2.4};
+const DEFAULT_TOOL_SIZES={pen:2.4,dashed:2.0,hl:5.6,erase:14.0,pencil:1.8,marker:6.0,fountain:2.8,brush:5.0,calligraphy:3.5,line:2.4,arrow:2.4,rect:2.4,circle:2.4};
 let toolSizes={...DEFAULT_TOOL_SIZES};
 try{Object.assign(toolSizes,JSON.parse(localStorage.getItem('qyToolSizes')||'{}'))}catch(e){}
 function saveToolSizes(){try{localStorage.setItem('qyToolSizes',JSON.stringify(toolSizes))}catch(e){}}
@@ -1362,13 +1362,13 @@ function drawTaperedPen(g,s){
   }
 }
 
-/* Apple Notes (PencilKit) Flat-Alpha Chisel Highlighter */
+/* iPhone Markup (PencilKit) Highlighter: Medium-Wide, Soft Feathered Edges, Semi-Rounded Ends */
 function renderHlToCtx(ctx,pts,color,w,paperIsDark,isLive=false){
   if(!pts.length)return;
-  const baseW=Math.max(16,w*5.2);
-  // Apple Notes highlighter: crisp uniform translucent band with smooth round/chisel caps
-  // and flat uniform opacity (zero overlapping dark beads inside the same stroke)
+  const baseW=Math.max(18,w*5.6);
   ctx.save();
+  // Soft, slightly blurred edges like iPhone Markup Highlighter
+  ctx.filter='blur(0.85px)';
   ctx.strokeStyle=color;
   ctx.fillStyle=color;
   ctx.lineWidth=baseW;
@@ -1376,21 +1376,52 @@ function renderHlToCtx(ctx,pts,color,w,paperIsDark,isLive=false){
   ctx.lineJoin='round';
   ctx.globalAlpha=1;
 
-  ctx.beginPath();
-  ctx.moveTo(pts[0][0],pts[0][1]);
-  if(pts.length===1){
-    ctx.lineTo(pts[0][0]+0.05,pts[0][1]);
-  }else if(pts.length===2){
-    ctx.lineTo(pts[1][0],pts[1][1]);
-  }else{
-    for(let i=1;i<pts.length-1;i++){
-      const xc=(pts[i][0]+pts[i+1][0])/2,yc=(pts[i][1]+pts[i+1][1])/2;
-      ctx.quadraticCurveTo(pts[i][0],pts[i][1],xc,yc);
+  const tracePath=()=>{
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0],pts[0][1]);
+    if(pts.length===1){
+      ctx.lineTo(pts[0][0]+0.1,pts[0][1]);
+    }else if(pts.length===2){
+      ctx.lineTo(pts[1][0],pts[1][1]);
+    }else{
+      for(let i=1;i<pts.length-1;i++){
+        const xc=(pts[i][0]+pts[i+1][0])/2,yc=(pts[i][1]+pts[i+1][1])/2;
+        ctx.quadraticCurveTo(pts[i][0],pts[i][1],xc,yc);
+      }
+      const last=pts[pts.length-1];
+      ctx.lineTo(last[0],last[1]);
     }
-    const last=pts[pts.length-1];
-    ctx.lineTo(last[0],last[1]);
-  }
+  };
+
+  // Core semi-uniform fill
+  tracePath();
   ctx.stroke();
+
+  // Subtle inner denser core for natural iPhone marker pigment distribution
+  ctx.filter='blur(1.3px)';
+  ctx.lineWidth=baseW*0.85;
+  ctx.globalAlpha=0.2;
+  tracePath();
+  ctx.stroke();
+
+  // Gently shape the ends so they are semi-rounded (neither overly circular nor sharp)
+  if(pts.length>=2){
+    ctx.filter='blur(0.7px)';
+    ctx.globalCompositeOperation='destination-out';
+    ctx.globalAlpha=1;
+    const capTrim=(p1,p2)=>{
+      const ang=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]);
+      ctx.save();
+      ctx.translate(p1[0],p1[1]);
+      ctx.rotate(ang);
+      ctx.beginPath();
+      ctx.roundRect(-baseW*0.62,-baseW*0.58,baseW*0.34,baseW*1.16,baseW*0.16);
+      ctx.fill();
+      ctx.restore();
+    };
+    capTrim(pts[0],pts[1]);
+    capTrim(pts[pts.length-1],pts[pts.length-2]);
+  }
   ctx.restore();
 }
 
@@ -2150,7 +2181,7 @@ fsBtn.onclick=toggleFS;
 document.querySelector('.hh')?.append(fsBtn);
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('./sw.js?v=22').then(reg=>reg.update()).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js?v=23').then(reg=>reg.update()).catch(()=>{});
 }
 </script>
 </body>
