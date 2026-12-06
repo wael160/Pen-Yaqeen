@@ -11,6 +11,9 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>قلم يقين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0f1c2e;--bar:rgba(27,46,74,.94);--ink:#f3ead3;--acc:#d9b45a;--line:rgba(255,255,255,.13);
@@ -35,6 +38,28 @@ button.on{background:var(--acc);color:#111;font-weight:600}
 button:disabled{opacity:.3;pointer-events:none}
 svg.ico{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
 
+/* Full-Screen Opening Splash (الافتتاحية) */
+#splash{
+  position:fixed;inset:0;z-index:100;
+  background:radial-gradient(circle at 50% 45%, #172b47 0%, #0f1c2e 70%, #09121e 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:28px;text-align:center;
+  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+  cursor:pointer;
+}
+#splash.hide{opacity:0;transform:scale(1.02);pointer-events:none}
+.sp-verse{
+  font-family:"Amiri","Geeza Pro","Traditional Arabic",serif;
+  font-size:clamp(30px, 7.5vw, 46px);
+  font-weight:700;
+  line-height:2;
+  color:#e8c975;
+  text-shadow:0 4px 24px rgba(217,180,90,.32);
+  margin:0;
+  animation:spFadeIn 1.1s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes spFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
 .sw{width:24px;height:24px;min-width:24px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--line);position:relative;padding:0}
 .sw.on{border-color:var(--acc);transform:scale(1.14)}
 .sw .del-c{position:absolute;top:-5px;right:-5px;width:13px;height:13px;border-radius:50%;background:#ff3b30;color:#fff;font-size:9px;display:grid;place-items:center;line-height:1}
@@ -46,6 +71,7 @@ input[type=range]{width:90px;accent-color:var(--acc)}
 #home p{margin:0;opacity:.68;font-size:12.5px}
 .hh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .hh button{background:var(--bar);border:1px solid var(--line);width:40px;height:40px;border-radius:12px;flex:none}
+.hh-titles{flex:1}
 
 .crumb{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:8px 12px;background:var(--bar);border:1px solid var(--line);border-radius:14px;font-size:13px;font-weight:600}
 .crumb.show{display:flex}
@@ -111,10 +137,6 @@ input[type=range]{width:90px;accent-color:var(--acc)}
 .sitem{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:12px;background:rgba(128,128,128,.12);cursor:pointer;font-size:13px;gap:8px}
 .sitem-l{display:flex;align-items:center;gap:8px}
 
-/* Non-blocking Verse Banner */
-#verseBanner{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:25;background:rgba(15,28,46,.95);border:1px solid rgba(217,180,90,.45);color:#d9b45a;padding:7px 18px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;transition:opacity .5s ease}
-#verseBanner.hide{opacity:0}
-
 /* Workspace */
 #ws{position:fixed;inset:0;display:none;flex-direction:row;background:var(--bg);z-index:10}
 .pane{position:relative;flex:1;height:100%;width:100%;overflow:hidden;min-width:120px}
@@ -179,17 +201,23 @@ input[type=range]{width:90px;accent-color:var(--acc)}
 </head>
 <body data-t="navy">
 
-<div id="verseBanner">﴿ لَآ أَبْرَحُ حَتَّىٰٓ أَبْلُغَ ﴾</div>
+<!-- شاشة الافتتاحية: الآية فقط -->
+<div id="splash" onclick="enterApp()">
+  <div class="sp-verse">﴿ لَا أَبْرَحُ حَتَّىٰ أَبْلُغَ ﴾</div>
+</div>
 
 <div id="home">
   <div class="hh">
     <button id="menuB" type="button" title="المظهر والثيم">
       <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <div>
+    <div class="hh-titles">
       <h1>قلم يقين</h1>
       <p>دفاترك وملخصاتك منظمة في مكان واحد</p>
     </div>
+    <button id="showSplashB" type="button" title="عرض الافتتاحية">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+    </button>
   </div>
 
   <div class="crumb" id="crumb">
@@ -327,6 +355,29 @@ input[type=range]{width:90px;accent-color:var(--acc)}
 
 <script>
 const $=id=>document.getElementById(id);
+
+let splashTimer=null;
+function enterApp(){
+  clearTimeout(splashTimer);
+  const sp=$('splash');
+  if(sp && !sp.classList.contains('hide')){
+    sp.classList.add('hide');
+    setTimeout(()=>{sp.style.display='none'},680);
+  }
+}
+function openSplash(){
+  clearTimeout(splashTimer);
+  const sp=$('splash');
+  if(sp){
+    sp.style.display='flex';
+    void sp.offsetWidth;
+    sp.classList.remove('hide');
+    splashTimer=setTimeout(enterApp,3500);
+  }
+}
+$('showSplashB').onclick=openSplash;
+splashTimer=setTimeout(enterApp,3500);
+
 const ICO={
   folder:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
   book:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
@@ -1023,10 +1074,9 @@ document.addEventListener('keydown',e=>{
 });
 
 showHome();
-setTimeout(()=>{const vb=$('verseBanner');if(vb)vb.classList.add('hide')},2200);
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  navigator.serviceWorker.register('./sw.js?v=5').then(reg=>reg.update()).catch(()=>{});
 }
 </script>
 </body>
