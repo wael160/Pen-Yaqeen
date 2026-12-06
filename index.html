@@ -1362,75 +1362,35 @@ function drawTaperedPen(g,s){
   }
 }
 
-/* Fast Offscreen-Cached Chisel-Tip Angled Highlighter (Zero Lag) */
+/* Apple Notes (PencilKit) Flat-Alpha Chisel Highlighter */
 function renderHlToCtx(ctx,pts,color,w,paperIsDark,isLive=false){
   if(!pts.length)return;
-  const baseW=Math.max(15,w*5.6);
-  const angle=-42*Math.PI/180;
-  const nx=Math.cos(angle)*(baseW*0.5);
-  const ny=Math.sin(angle)*(baseW*0.5);
-
-  const dense=[];
-  const stepSize=isLive?3.6:2.6;
-  for(let i=0;i<pts.length;i++){
-    if(i===0){dense.push(pts[0]);continue}
-    const a=pts[i-1],b=pts[i];
-    const dist=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    const steps=Math.min(40,Math.max(1,Math.ceil(dist/stepSize)));
-    for(let st=1;st<=steps;st++){
-      const t=st/steps;
-      dense.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);
-    }
-  }
-
+  const baseW=Math.max(16,w*5.2);
+  // Apple Notes highlighter: crisp uniform translucent band with smooth round/chisel caps
+  // and flat uniform opacity (zero overlapping dark beads inside the same stroke)
   ctx.save();
   ctx.strokeStyle=color;
-  ctx.lineCap='butt';
-  const total=dense.length;
-  const fadeZone=isLive?0:Math.min(18,Math.floor(total*0.25));
-  const baseAlpha=(paperIsDark?0.13:0.11)*(stepSize/2.0);
+  ctx.fillStyle=color;
+  ctx.lineWidth=baseW;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  ctx.globalAlpha=1;
 
-  ctx.globalAlpha=baseAlpha;
-  ctx.lineWidth=2.6;
   ctx.beginPath();
-  const startFade=isLive?0:Math.min(6,fadeZone);
-  const endFadeStart=isLive?total:Math.max(startFade,total-fadeZone);
-  for(let i=startFade;i<endFadeStart;i++){
-    const pt=dense[i];
-    ctx.moveTo(pt[0]-nx,pt[1]-ny);
-    ctx.lineTo(pt[0]+nx,pt[1]+ny);
-  }
-  ctx.stroke();
-
-  ctx.globalAlpha=baseAlpha*0.65;
-  ctx.lineWidth=1.2;
-  ctx.beginPath();
-  for(let i=startFade;i<endFadeStart;i+=2){
-    const pt=dense[i];
-    ctx.moveTo(pt[0]+nx*0.72,pt[1]+ny*0.72);
-    ctx.lineTo(pt[0]+nx,pt[1]+ny);
-  }
-  ctx.stroke();
-
-  if(!isLive && total>4){
-    for(let i=0;i<total;i++){
-      if(i>=startFade && i<endFadeStart)continue;
-      const pt=dense[i];
-      let fade=1;
-      const fromEnd=total-1-i;
-      if(fromEnd<fadeZone)fade=Math.pow(fromEnd/Math.max(1,fadeZone),1.5);
-      else if(i<startFade)fade=0.55+0.45*(i/Math.max(1,startFade));
-      const a=baseAlpha*fade;
-      if(a<=0.003)continue;
-      const sc=0.84+0.16*fade;
-      ctx.globalAlpha=a;
-      ctx.lineWidth=2.6;
-      ctx.beginPath();
-      ctx.moveTo(pt[0]-nx*sc,pt[1]-ny*sc);
-      ctx.lineTo(pt[0]+nx*sc,pt[1]+ny*sc);
-      ctx.stroke();
+  ctx.moveTo(pts[0][0],pts[0][1]);
+  if(pts.length===1){
+    ctx.lineTo(pts[0][0]+0.05,pts[0][1]);
+  }else if(pts.length===2){
+    ctx.lineTo(pts[1][0],pts[1][1]);
+  }else{
+    for(let i=1;i<pts.length-1;i++){
+      const xc=(pts[i][0]+pts[i+1][0])/2,yc=(pts[i][1]+pts[i+1][1])/2;
+      ctx.quadraticCurveTo(pts[i][0],pts[i][1],xc,yc);
     }
+    const last=pts[pts.length-1];
+    ctx.lineTo(last[0],last[1]);
   }
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -1443,7 +1403,7 @@ function getHlCache(s,paperIsDark){
     if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];
     if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1];
   }
-  const pad=Math.max(24,s.w*6+12);
+  const pad=Math.max(26,s.w*6+14);
   x0=Math.floor(x0-pad);y0=Math.floor(y0-pad);
   x1=Math.ceil(x1+pad);y1=Math.ceil(y1+pad);
   const w=Math.max(1,x1-x0),h=Math.max(1,y1-y0);
@@ -1465,13 +1425,12 @@ function drawHighlighterStroke(g,s,paperIsDark,isLive=false){
   const pts=s.p;
   if(!pts.length)return;
   g.save();
+  // Apple Notes highlighter uses uniform flat alpha (~0.36) so self-intersections stay smooth & clean,
+  // while separate overlapping strokes layer naturally with multiply/screen blend
   g.globalCompositeOperation=paperIsDark?'screen':'multiply';
-  if(isLive){
-    renderHlToCtx(g,pts,s.c,s.w,paperIsDark,true);
-  }else{
-    const c=getHlCache(s,paperIsDark);
-    g.drawImage(c.cv,c.x,c.y,c.w,c.h);
-  }
+  g.globalAlpha=paperIsDark?0.42:0.36;
+  const c=getHlCache(s,paperIsDark);
+  g.drawImage(c.cv,c.x,c.y,c.w,c.h);
   g.restore();
 }
 
@@ -1594,16 +1553,7 @@ function renderPane(p){
 function renderLiveSegment(p){
   const s=p.cur;if(!s||s.p.length<2)return;
   if(s.t==='hl'){
-    const r=devicePixelRatio||1,g=p.g,S=p.S,k=S.v.k;
-    const pDark=isColorDark(getPaperBg(S));
-    const n=s.p.length,seg=[s.p[n-2],s.p[n-1]];
-    g.save();
-    g.setTransform(r,0,0,r,0,0);
-    g.translate(S.v.x,S.v.y);
-    g.scale(k,k);
-    g.globalCompositeOperation=pDark?'screen':'multiply';
-    renderHlToCtx(g,seg,s.c,s.w,pDark,true);
-    g.restore();
+    renderPane(p);
     return;
   }
   if(['line','rect','circle','arrow','dashed','marker'].includes(s.t)){renderPane(p);return}
@@ -2200,7 +2150,7 @@ fsBtn.onclick=toggleFS;
 document.querySelector('.hh')?.append(fsBtn);
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('./sw.js?v=21').then(reg=>reg.update()).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js?v=22').then(reg=>reg.update()).catch(()=>{});
 }
 </script>
 </body>
