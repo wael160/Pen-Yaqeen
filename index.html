@@ -1075,8 +1075,23 @@ document.addEventListener('keydown',e=>{
 
 showHome();
 
+// تفعيل وضع ملء الشاشة (Immersive Fullscreen)
+function toggleFS(){
+  const el=document.documentElement;
+  if(!document.fullscreenElement && !document.webkitFullscreenElement){
+    (el.requestFullscreen||el.webkitRequestFullscreen)?.call(el)?.catch(()=>{});
+  }else{
+    (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch(()=>{});
+  }
+}
+const fsBtn=document.createElement('button');
+fsBtn.type='button';fsBtn.title='ملء الشاشة';
+fsBtn.innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+fsBtn.onclick=toggleFS;
+document.querySelector('.hh')?.append(fsBtn);
+
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('./sw.js?v=5').then(reg=>reg.update()).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js?v=9').then(reg=>reg.update()).catch(()=>{});
 }
 </script>
 </body>
