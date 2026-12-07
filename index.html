@@ -18,16 +18,16 @@
 :root{
   --bg:#0d1326;
   --bg-grad:radial-gradient(circle at 18% 15%, #1e2c5c 0%, #0d1326 65%, #080c1a 100%);
-  --drawer-bg:rgba(15, 21, 40, 0.94);
-  --bar:rgba(255,255,255,.06);
+  --drawer-bg:rgba(15, 21, 40, 0.56);
+  --bar:rgba(255,255,255,.045);
   --ink:#f8fafc;
   --acc:#818cf8;
-  --line:rgba(255,255,255,.16);
-  --glass-hi:rgba(255,255,255,.28);
-  --glass-grad:linear-gradient(155deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 50%,rgba(255,255,255,.01) 100%);
-  --dock-bg:rgba(20, 27, 50, 0.72);
-  --dock-btn:rgba(255,255,255,.08);
-  --dock-shadow:0 22px 52px rgba(0,0,0,.38),inset 0 1.5px 2px rgba(255,255,255,.45),inset 0 -1.5px 2px rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.22);
+  --glass-hi:rgba(255,255,255,.36);
+  --glass-grad:linear-gradient(155deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 50%,rgba(255,255,255,.01) 100%);
+  --dock-bg:rgba(20, 27, 50, 0.42);
+  --dock-btn:rgba(255,255,255,.09);
+  --dock-shadow:0 22px 52px rgba(0,0,0,.32),inset 0 1.5px 2px rgba(255,255,255,.52),inset 0 -1.5px 2px rgba(255,255,255,.15);
   --splash-bg:radial-gradient(circle at 50% 42%, #7c83fd 0%, #4f46e5 52%, #312e81 100%);
   --splash-ink:#ffffff;
   --splash-acc:#e0e7ff;
@@ -35,120 +35,101 @@
   color-scheme:dark
 }
 
-/* 1. البنفسجي (الأصلي) */
-[data-t=purple]{
-  --bg:#0d1326;
-  --bg-grad:radial-gradient(circle at 20% 15%, #1e2b58 0%, #0d1326 65%, #070b17 100%);
-  --drawer-bg:rgba(15, 20, 38, 0.94);
-  --ink:#f8fafc;
-  --acc:#8b5cf6;
-  --splash-bg:radial-gradient(circle at 50% 40%, #8b78f6 0%, #5b46e8 52%, #31248a 100%);
-  --splash-ink:#ffffff;
-  --splash-acc:#ede9fe;
-  color-scheme:dark
+/* الوضع النهاري العام المدمج مع كل ثيم */
+[data-m=light]{
+  --bar:rgba(255,255,255,.32);
+  --drawer-bg:rgba(255,255,255,.62);
+  --line:rgba(255,255,255,.55);
+  --glass-hi:rgba(255,255,255,.88);
+  --glass-grad:linear-gradient(155deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.18) 100%);
+  --dock-bg:rgba(255,255,255,.46);
+  --dock-btn:rgba(255,255,255,.36);
+  --dock-shadow:0 18px 42px rgba(15,23,42,.12),inset 0 2px 2px rgba(255,255,255,.92);
+  color-scheme:light
 }
 
-/* 2. أزرق وأبيض (مطابق للصورة تماماً) */
-[data-t=blue_white]{
-  --bg:#152c6b;
-  --bg-grad:linear-gradient(180deg, #1b3b94 0%, #112459 100%);
-  --drawer-bg:rgba(16, 25, 48, 0.95);
-  --bar:rgba(255,255,255,.08);
-  --ink:#ffffff;
-  --acc:#3b82f6;
-  --line:rgba(255,255,255,.22);
-  --glass-hi:rgba(255,255,255,.45);
-  --dock-bg:rgba(18, 35, 82, 0.78);
+/* 1. البنفسجي */
+[data-t=purple][data-m=dark]{
+  --bg:#0d1326;--bg-grad:radial-gradient(circle at 20% 15%, #1e2b58 0%, #0d1326 65%, #070b17 100%);
+  --ink:#f8fafc;--acc:#8b5cf6;
+  --splash-bg:radial-gradient(circle at 50% 40%, #8b78f6 0%, #5b46e8 52%, #31248a 100%);
+}
+[data-t=purple][data-m=light]{
+  --bg:#f3f0ff;--bg-grad:linear-gradient(180deg, #ede9fe 0%, #f5f3ff 100%);
+  --ink:#2e1065;--acc:#7c3aed;
+  --splash-bg:radial-gradient(circle at 50% 40%, #a78bfa 0%, #7c3aed 55%, #4c1d95 100%);
+}
+
+/* 2. أزرق وأبيض */
+[data-t=blue_white][data-m=dark]{
+  --bg:#152c6b;--bg-grad:linear-gradient(180deg, #1b3b94 0%, #112459 100%);
+  --ink:#ffffff;--acc:#3b82f6;
   --splash-bg:radial-gradient(circle at 50% 44%, #7da4ff 0%, #4b7cf8 48%, #2a56d6 100%);
-  --splash-ink:#ffffff;
-  --splash-acc:#eff6ff;
-  color-scheme:dark
+}
+[data-t=blue_white][data-m=light]{
+  --bg:#eff6ff;--bg-grad:linear-gradient(180deg, #dbeafe 0%, #f8fafc 100%);
+  --ink:#1e3a8a;--acc:#2563eb;
+  --splash-bg:radial-gradient(circle at 50% 44%, #93c5fd 0%, #3b82f6 52%, #1d4ed8 100%);
 }
 
 /* 3. برغندي */
-[data-t=burgundy]{
-  --bg:#240b14;
-  --bg-grad:radial-gradient(circle at 20% 15%, #4a1528 0%, #240b14 68%, #14050a 100%);
-  --drawer-bg:rgba(34, 12, 20, 0.95);
-  --ink:#fff1f2;
-  --acc:#e11d48;
-  --line:rgba(255,228,230,.18);
-  --dock-bg:rgba(44, 14, 25, 0.78);
+[data-t=burgundy][data-m=dark]{
+  --bg:#240b14;--bg-grad:radial-gradient(circle at 20% 15%, #4a1528 0%, #240b14 68%, #14050a 100%);
+  --ink:#fff1f2;--acc:#e11d48;
   --splash-bg:radial-gradient(circle at 50% 42%, #be3455 0%, #881337 54%, #4c0519 100%);
-  --splash-ink:#ffffff;
-  --splash-acc:#ffe4e6;
-  color-scheme:dark
+}
+[data-t=burgundy][data-m=light]{
+  --bg:#fff1f2;--bg-grad:linear-gradient(180deg, #ffe4e6 0%, #fff1f2 100%);
+  --ink:#4c0519;--acc:#be123c;
+  --splash-bg:radial-gradient(circle at 50% 42%, #fb7185 0%, #be123c 55%, #881337 100%);
 }
 
 /* 4. وردي */
-[data-t=pink]{
-  --bg:#fdf2f8;
-  --bg-grad:linear-gradient(180deg, #fce7f3 0%, #fdf2f8 100%);
-  --drawer-bg:rgba(36, 17, 29, 0.94);
-  --bar:rgba(255,255,255,.65);
-  --ink:#4a102b;
-  --acc:#ec4899;
-  --line:rgba(236,72,153,.24);
-  --glass-hi:rgba(255,255,255,.95);
-  --glass-grad:linear-gradient(155deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.35) 100%);
-  --dock-bg:rgba(255,255,255,.82);
-  --dock-btn:rgba(236,72,153,.1);
-  --dock-shadow:0 18px 42px rgba(190,24,93,.14),inset 0 2px 2px #fff;
+[data-t=pink][data-m=dark]{
+  --bg:#270b1a;--bg-grad:radial-gradient(circle at 20% 15%, #501535 0%, #270b1a 68%, #14040d 100%);
+  --ink:#fce7f3;--acc:#f472b6;
+  --splash-bg:radial-gradient(circle at 50% 42%, #ec4899 0%, #9d174d 55%, #500724 100%);
+}
+[data-t=pink][data-m=light]{
+  --bg:#fdf2f8;--bg-grad:linear-gradient(180deg, #fce7f3 0%, #fdf2f8 100%);
+  --ink:#4a102b;--acc:#ec4899;
   --splash-bg:radial-gradient(circle at 50% 42%, #f472b6 0%, #db2777 55%, #9d174d 100%);
-  --splash-ink:#ffffff;
-  --splash-acc:#fce7f3;
-  color-scheme:light
 }
 
 /* 5. أخضر زيتي */
-[data-t=olive]{
-  --bg:#12241b;
-  --bg-grad:radial-gradient(circle at 20% 15%, #1f3d2e 0%, #12241b 68%, #0a140f 100%);
-  --drawer-bg:rgba(16, 30, 23, 0.95);
-  --ink:#ecfdf5;
-  --acc:#22c55e;
-  --line:rgba(209,250,229,.18);
-  --dock-bg:rgba(20, 38, 29, 0.78);
+[data-t=olive][data-m=dark]{
+  --bg:#12241b;--bg-grad:radial-gradient(circle at 20% 15%, #1f3d2e 0%, #12241b 68%, #0a140f 100%);
+  --ink:#ecfdf5;--acc:#22c55e;
   --splash-bg:radial-gradient(circle at 50% 42%, #4ade80 0%, #15803d 55%, #064e3b 100%);
-  --splash-ink:#ffffff;
-  --splash-acc:#dcfce7;
-  color-scheme:dark
+}
+[data-t=olive][data-m=light]{
+  --bg:#f0fdf4;--bg-grad:linear-gradient(180deg, #dcfce7 0%, #f0fdf4 100%);
+  --ink:#064e3b;--acc:#16a34a;
+  --splash-bg:radial-gradient(circle at 50% 42%, #4ade80 0%, #16a34a 55%, #14532d 100%);
 }
 
 /* 6. بيج وذهبي */
-[data-t=beige_gold]{
-  --bg:#f7f1e3;
-  --bg-grad:linear-gradient(180deg, #f5ecd8 0%, #faf6ed 100%);
-  --drawer-bg:rgba(34, 27, 18, 0.94);
-  --bar:rgba(255,255,255,.68);
-  --ink:#3b2e1e;
-  --acc:#c59436;
-  --line:rgba(180,130,45,.25);
-  --glass-hi:rgba(255,255,255,.95);
-  --glass-grad:linear-gradient(155deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.4) 100%);
-  --dock-bg:rgba(255,252,245,.85);
-  --dock-btn:rgba(197,148,54,.12);
-  --dock-shadow:0 18px 42px rgba(92,70,32,.14),inset 0 2px 2px #fff;
+[data-t=beige_gold][data-m=dark]{
+  --bg:#211a10;--bg-grad:radial-gradient(circle at 20% 15%, #3d301d 0%, #211a10 68%, #120e08 100%);
+  --ink:#fef3c7;--acc:#eab308;
+  --splash-bg:radial-gradient(circle at 50% 42%, #d97706 0%, #92400e 56%, #451a03 100%);
+}
+[data-t=beige_gold][data-m=light]{
+  --bg:#f7f1e3;--bg-grad:linear-gradient(180deg, #f5ecd8 0%, #faf6ed 100%);
+  --ink:#3b2e1e;--acc:#c59436;
   --splash-bg:radial-gradient(circle at 50% 42%, #e6c67c 0%, #b88932 56%, #785518 100%);
-  --splash-ink:#ffffff;
-  --splash-acc:#fef3c7;
-  color-scheme:light
 }
 
-/* 7. ليلي زجاجي */
-[data-t=night_glass]{
-  --bg:#06080f;
-  --bg-grad:radial-gradient(circle at 50% 0%, #141b33 0%, #06080f 70%);
-  --drawer-bg:rgba(10, 13, 24, 0.94);
-  --bar:rgba(255,255,255,.045);
-  --ink:#e2e8f0;
-  --acc:#a5b4fc;
-  --line:rgba(255,255,255,.15);
-  --dock-bg:rgba(15, 20, 36, 0.72);
+/* 7. ليلي / نهاري زجاجي */
+[data-t=night_glass][data-m=dark]{
+  --bg:#06080f;--bg-grad:radial-gradient(circle at 50% 0%, #141b33 0%, #06080f 70%);
+  --ink:#e2e8f0;--acc:#a5b4fc;
   --splash-bg:radial-gradient(circle at 50% 42%, #313b66 0%, #111629 58%, #05070d 100%);
-  --splash-ink:#ffffff;
-  --splash-acc:#c7d2fe;
-  color-scheme:dark
+}
+[data-t=night_glass][data-m=light]{
+  --bg:#f1f5f9;--bg-grad:radial-gradient(circle at 50% 0%, #ffffff 0%, #e2e8f0 80%);
+  --ink:#0f172a;--acc:#4f46e5;
+  --splash-bg:radial-gradient(circle at 50% 42%, #cbd5e1 0%, #64748b 58%, #334155 100%);
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:var(--sys-font)}
@@ -181,22 +162,15 @@ svg.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stro
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   animation:spFadeIn 1s cubic-bezier(.16,1,.3,1) both;
 }
-.sp-logo{
-  font-family:"Tajawal",sans-serif;
-  font-size:clamp(44px, 11vw, 62px);
-  font-weight:800;color:var(--splash-ink);
-  letter-spacing:-0.5px;margin:0 0 10px;
-  text-shadow:0 6px 26px rgba(0,0,0,.16);
-}
 .sp-verse{
   font-family:"Amiri","Geeza Pro","Traditional Arabic",serif;
-  font-size:clamp(24px, 6.4vw, 34px);
-  font-weight:700;line-height:1.9;color:var(--splash-ink);
+  font-size:clamp(16px, 4.2vw, 22px);
+  font-weight:700;line-height:1.85;color:var(--splash-ink);
   text-shadow:0 3px 18px rgba(0,0,0,.14);margin:0;
 }
 .sp-surah{
-  font-size:14.5px;font-weight:500;color:var(--splash-acc);
-  opacity:.85;margin-top:8px;letter-spacing:.2px;
+  font-size:12px;font-weight:500;color:var(--splash-acc);
+  opacity:.82;margin-top:6px;letter-spacing:.2px;
 }
 .sp-hint{
   font-size:14px;font-weight:500;color:var(--splash-acc);
@@ -218,27 +192,27 @@ svg.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stro
   position:fixed;top:0;bottom:0;right:0;
   width:min(315px, 82vw);
   background:var(--drawer-bg);
-  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
-  border-left:1px solid rgba(255,255,255,.12);
-  box-shadow:-18px 0 48px rgba(0,0,0,.45);
+  backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);
+  border-left:1px solid var(--line);
+  box-shadow:-18px 0 48px rgba(0,0,0,.32);
   z-index:56;
   padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));
   display:flex;flex-direction:column;gap:14px;
   overflow-y:auto;
   transform:translateX(104%);
   transition:transform .32s cubic-bezier(.22,1,.36,1);
-  color:#f8fafc;
+  color:var(--ink);
 }
 .drawer.open{transform:translateX(0)}
 .dr-title{
-  font-size:21px;font-weight:800;color:#ffffff;
+  font-size:21px;font-weight:800;color:var(--ink);
   margin:0 4px 2px;letter-spacing:-.2px;
 }
 .dr-home-btn{
   width:100%;height:48px;border-radius:15px;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.1);
-  color:#f1f5f9;font-size:15px;font-weight:600;
+  background:var(--bar);
+  border:1px solid var(--line);
+  color:var(--ink);font-size:15px;font-weight:600;
   display:flex;align-items:center;justify-content:flex-start;
   padding:0 15px;gap:11px;
 }
@@ -250,9 +224,9 @@ svg.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stro
 .dr-themes{display:flex;flex-direction:column;gap:9px}
 .th-pill{
   width:100%;height:48px;border-radius:15px;
-  background:rgba(255,255,255,.065);
-  border:1.5px solid rgba(255,255,255,.07);
-  color:#f1f5f9;font-size:14.5px;font-weight:600;
+  background:var(--bar);
+  border:1.5px solid var(--line);
+  color:var(--ink);font-size:14.5px;font-weight:600;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 14px;transition:all .18s ease;
 }
@@ -746,14 +720,35 @@ input[type=range]{width:90px;accent-color:var(--acc)}
 #selbar{position:fixed;display:none;gap:2px;padding:4px;z-index:25;direction:ltr}
 #selbar button{width:36px;height:36px;min-width:36px;border-radius:50%;padding:0}
 #busy{position:fixed;inset:0;background:rgba(0,0,0,.6);color:#fff;display:none;place-items:center;z-index:50;font-size:14px;backdrop-filter:blur(6px)}
+
+.mode-switch{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  padding:4px;border-radius:14px;
+  background:var(--bar);border:1px solid var(--line);
+}
+.mode-btn{
+  height:36px;border-radius:10px;font-size:13px;font-weight:700;
+  color:var(--ink);opacity:.78;
+}
+.mode-btn.active{
+  background:var(--acc);color:#fff;opacity:1;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+.hh button,.crumb,.fcard,.sd-circle,.sd-lbl,.sheet,.phead,.pnav,.pzoom,.glass,#title{
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+}
+#bot::before{
+  backdrop-filter:blur(24px) saturate(185%);
+  -webkit-backdrop-filter:blur(24px) saturate(185%);
+}
 </style>
 </head>
-<body data-t="blue_white">
+<body data-t="blue_white" data-m="dark">
 
 <!-- شاشة البداية (مطابقة للصورة الأولى) -->
 <div id="splash" onclick="enterApp()">
   <div class="sp-center">
-    <h1 class="sp-logo">يقين</h1>
     <div class="sp-verse">﴿ ... لَا أَبْرَحُ حَتَّىٰ أَبْلُغَ ... ﴾</div>
     <div class="sp-surah">سورة الكهف ٦٠</div>
   </div>
@@ -768,6 +763,11 @@ input[type=range]{width:90px;accent-color:var(--acc)}
     <svg class="ico" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
     <span>الرئيسية</span>
   </button>
+  <div class="dr-sec">الإضاءة</div>
+  <div class="mode-switch" id="modeSwitch">
+    <button type="button" class="mode-btn" data-mode="light" onclick="applyMode('light')">☀️ نهاري</button>
+    <button type="button" class="mode-btn" data-mode="dark" onclick="applyMode('dark')">🌙 ليلي</button>
+  </div>
   <div class="dr-sec">الثيم</div>
   <div class="dr-themes" id="drThemeList"></div>
 </aside>
@@ -780,7 +780,6 @@ input[type=range]{width:90px;accent-color:var(--acc)}
       <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div class="hh-titles">
-      <h1>يقين</h1>
       <p>دفاترك وملخصاتك منظمة في مكان واحد</p>
     </div>
     <button id="showSplashB" type="button" title="عرض الافتتاحية">
@@ -1006,7 +1005,7 @@ const THEME_LIST=[
   {id:'pink',name:'وردي',dots:['#831843','#fbcfe8','#ec4899'],meta:'#db2777',dark:false},
   {id:'olive',name:'أخضر زيتي',dots:['#143326','#a7f3d0','#16a34a'],meta:'#15803d',dark:true},
   {id:'beige_gold',name:'بيج وذهبي',dots:['#42331f','#f3e8d2','#d99b26'],meta:'#b88932',dark:false},
-  {id:'night_glass',name:'ليلي زجاجي',dots:['#05070d','#1e293b','#a5b4fc'],meta:'#111629',dark:true}
+  {id:'night_glass',name:'زجاجي شفاف',dots:['#05070d','#1e293b','#a5b4fc'],meta:'#111629',dark:true}
 ];
 
 const DEFAULT_COLORS=['#111111','#ffffff','#ff3b30','#007aff','#34c759','#ffcc00','#ff9500','#af52de','#d9b45a'];
@@ -1055,7 +1054,7 @@ function saveToolSizes(){try{localStorage.setItem('qyToolSizes',JSON.stringify(t
 const getSize=(t=tool)=>toolSizes[t]??2.4;
 function setSize(v,t=tool){toolSizes[t]=v;saveToolSizes()}
 
-let theme='blue_white',tool='pen',penColor='#ff3b30',hlColor='#fde047',imgCache={};
+let theme='blue_white',themeMode='dark',tool='pen',penColor='#ff3b30',hlColor='#fde047',imgCache={};
 let curFolder=null,splitOn=false,activePane=0,dockMinimized=false;
 let ruler={on:false,x:200,y:250,a:0,drag:null};
 const mem={},memF={};
@@ -1071,6 +1070,8 @@ function setActiveColor(c){if(tool==='hl')hlColor=c;else penColor=c}
 try{
   const savedT=localStorage.getItem('qyT');
   if(savedT && THEME_LIST.some(x=>x.id===savedT))theme=savedT;
+  const savedM=localStorage.getItem('qyM');
+  if(savedM==='light' || savedM==='dark')themeMode=savedM;
 }catch(e){}
 
 function renderDrawerThemes(){
@@ -1092,13 +1093,26 @@ function renderDrawerThemes(){
   });
 }
 
+function applyMode(m){
+  themeMode=(m==='light')?'light':'dark';
+  document.body.dataset.m=themeMode;
+  try{localStorage.setItem('qyM',themeMode)}catch(e){}
+  document.querySelectorAll('.mode-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.mode===themeMode);
+  });
+  panes.forEach(p=>drawPane(p));
+}
 function applyTheme(id){
   const tObj=THEME_LIST.find(x=>x.id===id)||THEME_LIST[1];
   theme=tObj.id;
   document.body.dataset.t=theme;
+  document.body.dataset.m=themeMode;
   const meta=$('metaTheme');if(meta)meta.content=tObj.meta;
   try{localStorage.setItem('qyT',theme)}catch(e){}
   renderDrawerThemes();
+  document.querySelectorAll('.mode-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.mode===themeMode);
+  });
   panes.forEach(p=>drawPane(p));
 }
 applyTheme(theme);
@@ -1159,7 +1173,7 @@ function isColorDark(hex){
 function getPaperBg(S){
   if(S.paperColor)return S.paperColor;
   const tObj=THEME_LIST.find(x=>x.id===theme);
-  return (tObj&&tObj.dark)?'#14233a':'#ffffff';
+  return themeMode==='dark'?'#14233a':'#ffffff';
 }
 function getPaperLineColor(S){return isColorDark(getPaperBg(S))?'rgba(255,255,255,0.12)':'rgba(28,45,75,0.13)'}
 
