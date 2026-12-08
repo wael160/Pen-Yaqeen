@@ -745,24 +745,24 @@ input[type=range]{width:90px;accent-color:var(--acc)}
 
 /* تعزيز الشفافية والزجاجية الفائقة (Liquid Crystal Glass) */
 :root{
-  --drawer-bg:rgba(15, 21, 40, 0.24);
-  --bar:rgba(255, 255, 255, 0.025);
-  --line:rgba(255, 255, 255, 0.36);
-  --glass-hi:rgba(255, 255, 255, 0.58);
-  --glass-grad:linear-gradient(145deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.025) 45%, rgba(255,255,255,0.004) 100%);
-  --dock-bg:rgba(20, 27, 50, 0.20);
-  --dock-btn:rgba(255, 255, 255, 0.05);
-  --dock-shadow:0 24px 56px rgba(0,0,0,0.26), inset 0 1.5px 2px rgba(255,255,255,0.72), inset 0 -1.5px 2px rgba(255,255,255,0.24);
+  --drawer-bg:rgba(15, 21, 40, 0.14);
+  --bar:rgba(255, 255, 255, 0.015);
+  --line:rgba(255, 255, 255, 0.34);
+  --glass-hi:rgba(255, 255, 255, 0.55);
+  --glass-grad:linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.015) 45%, rgba(255,255,255,0.002) 100%);
+  --dock-bg:rgba(20, 27, 50, 0.12);
+  --dock-btn:rgba(255, 255, 255, 0.035);
+  --dock-shadow:0 24px 56px rgba(0,0,0,0.22), inset 0 1.5px 2px rgba(255,255,255,0.68), inset 0 -1.5px 2px rgba(255,255,255,0.20);
 }
 [data-m=light]{
-  --drawer-bg:rgba(255, 255, 255, 0.28);
-  --bar:rgba(255, 255, 255, 0.14);
-  --line:rgba(255, 255, 255, 0.78);
-  --glass-hi:rgba(255, 255, 255, 0.98);
-  --glass-grad:linear-gradient(145deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.03) 100%);
-  --dock-bg:rgba(255, 255, 255, 0.22);
-  --dock-btn:rgba(255, 255, 255, 0.20);
-  --dock-shadow:0 20px 46px rgba(15,23,42,0.09), inset 0 2px 3px rgba(255,255,255,1), inset 0 -1.5px 2px rgba(255,255,255,0.48);
+  --drawer-bg:rgba(255, 255, 255, 0.16);
+  --bar:rgba(255, 255, 255, 0.06);
+  --line:rgba(255, 255, 255, 0.72);
+  --glass-hi:rgba(255, 255, 255, 0.95);
+  --glass-grad:linear-gradient(145deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.015) 100%);
+  --dock-bg:rgba(255, 255, 255, 0.12);
+  --dock-btn:rgba(255, 255, 255, 0.12);
+  --dock-shadow:0 20px 46px rgba(15,23,42,0.07), inset 0 2px 3px rgba(255,255,255,0.95), inset 0 -1.5px 2px rgba(255,255,255,0.42);
 }
 
 /* طبقة الزجاج الكريستالي الفائق الشفافية */
@@ -1210,8 +1210,20 @@ $('menuB').onclick=e=>{e.stopPropagation();openDrawer()};
 $('drawerBg').onclick=closeDrawer;
 $('drHomeBtn').onclick=()=>{closeDrawer();curFolder=null;showHome()};
 
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
 function syncLS(){
-  try{localStorage.setItem('qy_mem_n',JSON.stringify(mem));localStorage.setItem('qy_mem_f',JSON.stringify(memF))}catch(e){}
+  try{
+    const lightMem={};
+    for(const[k,v]of Object.entries(mem)){
+      lightMem[k]={
+        ...v,
+        imgs:(v.imgs||[]).map(im=>im.src&&im.src.length>50000?{...im,_heavy:true}:im),
+        coverImg:v.coverImg&&v.coverImg.length>50000?null:v.coverImg
+      };
+    }
+    localStorage.setItem('qy_mem_n',JSON.stringify(lightMem));
+    localStorage.setItem('qy_mem_f',JSON.stringify(memF));
+  }catch(e){}
 }
 try{
   Object.assign(mem,JSON.parse(localStorage.getItem('qy_mem_n')||'{}'));
@@ -1220,7 +1232,7 @@ try{
 
 const DB=new Promise(ok=>{
   let done=false;const fin=v=>{if(!done){done=true;ok(v)}};
-  setTimeout(()=>fin(null),250);
+  setTimeout(()=>fin(null),1500);
   try{
     const r=indexedDB.open('qy_v4',1);
     r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('n'))d.createObjectStore('n',{keyPath:'id'});if(!d.objectStoreNames.contains('f'))d.createObjectStore('f',{keyPath:'id'})};
@@ -1231,14 +1243,32 @@ async function tx(st,m,fn){
   const d=await DB;if(!d)return null;
   return new Promise(ok=>{try{const t=d.transaction(st,m),q=fn(t.objectStore(st));t.oncomplete=()=>ok(q.result);t.onerror=()=>ok(null)}catch(e){ok(null)}})
 }
-const dbPut=n=>{mem[n.id]=n;syncLS();return tx('n','readwrite',s=>s.put(n))};
+function cleanNoteForSave(n){
+  if(!n)return n;
+  return{
+    ...n,
+    strokes:(n.strokes||[]).map(s=>{const{_hlCache,_hlKey,...rest}=s;return rest})
+  };
+}
+const dbPut=n=>{const clean=cleanNoteForSave(n);mem[clean.id]=clean;syncLS();return tx('n','readwrite',s=>s.put(clean))};
 const dbDel=id=>{delete mem[id];syncLS();return tx('n','readwrite',s=>s.delete(id))};
-const dbAll=async()=>{const r=await tx('n','readonly',s=>s.getAll());if(r&&r.length){r.forEach(x=>mem[x.id]=x);return r}return Object.values(mem)};
+const dbAll=async()=>{const r=await tx('n','readonly',s=>s.getAll());if(r&&r.length){r.forEach(x=>mem[x.id]=x);return Object.values(mem)}return Object.values(mem)};
 const fPut=f=>{memF[f.id]=f;syncLS();return tx('f','readwrite',s=>s.put(f))};
 const fDel=id=>{delete memF[id];syncLS();return tx('f','readwrite',s=>s.delete(id))};
-const fAll=async()=>{const r=await tx('f','readonly',s=>s.getAll());if(r&&r.length){r.forEach(x=>memF[x.id]=x);return r}return Object.values(memF)};
+const fAll=async()=>{const r=await tx('f','readonly',s=>s.getAll());if(r&&r.length){r.forEach(x=>memF[x.id]=x);return Object.values(memF)}return Object.values(memF)};
 
-function savePane(p){clearTimeout(p._st);p._st=setTimeout(()=>{if(p.S){p.S.t=Date.now();dbPut(p.S)}},450)}
+function savePane(p,immediate=false){
+  if(!p||!p.S)return;
+  clearTimeout(p._st);
+  const doSave=()=>{if(p.S){p.S.t=Date.now();dbPut(p.S)}};
+  if(immediate){doSave()}else{p._st=setTimeout(doSave,120)}
+}
+function flushAllSaves(){
+  panes.forEach(p=>{if(p.S){clearTimeout(p._st);p.S.t=Date.now();dbPut(p.S)}});
+}
+window.addEventListener('pagehide',flushAllSaves);
+window.addEventListener('beforeunload',flushAllSaves);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAllSaves()});
 const cssv=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
 const nid=()=>Date.now()+Math.floor(Math.random()*999);
 function mk(type,title,opts={}){
@@ -2501,7 +2531,10 @@ fsBtn.onclick=toggleFS;
 document.querySelector('.hh')?.append(fsBtn);
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('./sw.js?v=28').then(reg=>reg.update()).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js?v=30').then(reg=>{
+    reg.update();
+    if(navigator.onLine&&typeof loadPdfJs==='function')loadPdfJs().catch(()=>{});
+  }).catch(()=>{});
 }
 </script>
 </body>
